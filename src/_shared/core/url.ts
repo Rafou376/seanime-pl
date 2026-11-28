@@ -60,5 +60,7 @@ export function withQuery(url: string, params: Record<string, string>): string {
 
     for (const [name, value] of Object.entries(params)) search.set(name, value);
 
-    return `${base}?${search.toString()}${hash}`;
+    const queryString = search.toString();
+
+    return `${base}${queryString ? `?${queryString}` : ""}${hash}`;
 }
