@@ -7,7 +7,7 @@
     "scripts": {
         "typecheck": "tsc -b",
         "build": "tsx tools/build/index.ts",
-        "check": "tsx tools/ci/check-payloads.ts",
+        "check": "tsx tools/ci/check-manifests.ts",
         "bump": "tsx tools/ci/bump-versions.ts"
     },
     "devDependencies": {
