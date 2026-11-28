@@ -1,8 +1,8 @@
 import { WEBSITE } from "virtual:website";
 import { FMReader } from "../../_shared/manga/templates/fmreader";
 
-const MANGA_SLUG_RE = /manga-(.+)/;
-const RAW_SLUG_RE = /raw-(.+)/;
+const MANGA_SLUG_RE = /^manga-(.+)/;
+const RAW_SLUG_RE = /^raw-(.+)/;
 
 export class Provider extends FMReader {
     protected override readonly cookies = { smartlink_shown: "1" };
