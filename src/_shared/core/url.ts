@@ -8,6 +8,10 @@ const PARTS_RE = /^([^?#]*)(?:\?([^#]*))?(#.*)?$/;
 export function absUrl(path: string, baseUrl: string): string {
     if (isAbsoluteUrl(path)) return path;
 
+    const [, base = baseUrl, query] = PARTS_RE.exec(baseUrl) ?? [];
+    if (path.startsWith("?")) return base + path;
+    if (path.startsWith("#")) return base + (query === undefined ? "" : `?${query}`) + path;
+
     const origin = originOf(baseUrl) ?? "";
     if (path.startsWith("//")) return origin.slice(0, origin.indexOf(":") + 1) + path;
     if (path.startsWith("/")) return origin + path;
