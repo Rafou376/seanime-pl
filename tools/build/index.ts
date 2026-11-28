@@ -1,5 +1,5 @@
 import * as esbuild from "esbuild";
-import { join } from "path";
+import { posix } from "path";
 import { DOMAINS, domainForDir, findExtensionDirs } from "../lib/domains";
 import { declaredIds, readManifest, writeManifest } from "../lib/manifest";
 import { extractorsMapModule } from "./extractors-map";
@@ -17,7 +17,7 @@ async function buildExtension(dir: string) {
     if (extractors.length > 0) modules["virtual:extractors-map"] = extractorsMapModule(domain, extractors);
 
     const result = await esbuild.build({
-        entryPoints: [join(dir, "payload.ts")],
+        entryPoints: [posix.join(dir, "payload.ts")],
         bundle: true,
         write: false,
         target: "es2020",
