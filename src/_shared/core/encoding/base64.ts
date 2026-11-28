@@ -6,7 +6,7 @@ export function base64ToBinaryString(input: string): string {
     let bits = 0;
 
     for (const char of input) {
-        const value = ALPHABET.indexOf(char);
+        const value = ALPHABET.indexOf(char === "-" ? "+" : char === "_" ? "/" : char);
         if (value < 0) continue;
 
         buffer = (buffer << 6) | value;
