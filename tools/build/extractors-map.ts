@@ -20,7 +20,7 @@ export function extractorsMapModule(domain: Domain, allowed: string[]): VirtualM
     const contents = [
         ...allowed.map((id) => `import { ${registry[id]!.export} } from "./${registry[id]!.file}";`),
         `export const EXTRACTORS = {`,
-        ...allowed.map((id) => `    ${id}: ${registry[id]!.export},`),
+        ...allowed.map((id) => `    ${JSON.stringify(id)}: ${registry[id]!.export},`),
         `};`,
         `export const EXTRACTOR_ALIASES = {`,
         ...aliases.map(([alias, id]) => `    ${JSON.stringify(alias)}: ${JSON.stringify(id)},`),
