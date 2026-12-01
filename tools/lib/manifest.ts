@@ -8,7 +8,14 @@ export function manifestFile(dir: string): string {
 }
 
 export function readManifest(dir: string): Manifest {
-    return JSON.parse(readFileSync(manifestFile(dir), "utf-8"));
+    const file = manifestFile(dir);
+    const text = readFileSync(file, "utf-8");
+
+    try {
+        return JSON.parse(text);
+    } catch (error) {
+        throw new Error(`Invalid JSON in ${file}: ${error instanceof Error ? error.message : error}`);
+    }
 }
 
 export function writeManifest(dir: string, manifest: Manifest): void {
