@@ -73,6 +73,6 @@ runs:
 
         npm run build -- $DIRS
 
-    - name: Check manifest payloads
+    - name: Check manifests
       shell: bash
       run: npm run check
