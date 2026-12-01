@@ -21,7 +21,11 @@ export function base64ToBinaryString(input: string): string {
     return output;
 }
 
+const NON_BINARY_RE = /[^\u0000-\u00ff]/;
+
 export function binaryStringToBase64(input: string): string {
+    if (NON_BINARY_RE.test(input)) throw new RangeError("Input is not a binary string");
+
     let output = "";
 
     for (let i = 0; i < input.length; i += 3) {
